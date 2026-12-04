@@ -6,11 +6,17 @@ public class TopDownPlayer : MonoBehaviour, IMoveable
 {
     public Vector3 Position => transform.position;
     
+    [Header("Event Channels")]
+    [SerializeField] private PlayerEventChannel moveEvent;
+    [SerializeField] private PlayerEventChannel destroyEvent;
+    
+    [Header("Player Config")]
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private Camera playerCamera;
     [SerializeField] private LayerMask groundLayer;
 
     [Header("Debug")] 
+    [SerializeField] private bool debugMode;
     [SerializeField] private GameObject clickPointCheckObj;
     [SerializeField] private GameObject changePointCheckObj;
 
@@ -18,14 +24,27 @@ public class TopDownPlayer : MonoBehaviour, IMoveable
     private CommandInvoker _commandInvoker;
     private Vector3 _targetPos;
     
+    // observer
+    private Broadcaster _broadcaster;
+    public void AddObserver(IObserver observer) => _broadcaster.AddObserver(observer);
+    public void RemoveObserver(IObserver observer) => _broadcaster.RemoveObserver(observer);
+    
+    // observer-delegate
+    public event Action<GameObject, PlayerEvent> OnPlayerEvent;
+    
+    // observer-event
+    public event Action OnPlayerMove;
+    public event Action OnPlayerDestroyed;
+    
     private void Awake()
     {
         _commandInvoker = new CommandInvoker();
         _actions = new MainActions();
+        _broadcaster = new Broadcaster();
         
         _targetPos = transform.position;
     }
-
+    
     private void Update()
     {
         transform.position = Vector3.MoveTowards(transform.position, _targetPos, moveSpeed * Time.deltaTime);
@@ -52,6 +71,11 @@ public class TopDownPlayer : MonoBehaviour, IMoveable
     private void OnDestroy()
     {
         _actions.Dispose();
+        
+        _broadcaster.Notify(gameObject, PlayerEvent.Destroyed);
+        OnPlayerEvent?.Invoke(gameObject, PlayerEvent.Destroyed);
+        OnPlayerDestroyed?.Invoke();
+        destroyEvent.Raise();
     }
 
     public void MoveTo(Vector3 pos)
@@ -69,7 +93,13 @@ public class TopDownPlayer : MonoBehaviour, IMoveable
             var move = new MoveCommand(this, hit.point);
             _commandInvoker.Execute(move);
             
-            CreateCheckPointObject(hit.point, Position);
+            _broadcaster.Notify(gameObject, PlayerEvent.Moved);
+            OnPlayerEvent?.Invoke(gameObject, PlayerEvent.Moved);
+            OnPlayerMove?.Invoke();
+            moveEvent.Raise();
+            
+            if(debugMode)
+                CreateCheckPointObject(hit.point, Position);
         }
     }
 
