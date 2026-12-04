@@ -698,9 +698,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1339906096}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 459c17950558e5f43965b13a89c6248f, type: 3}
+  m_Script: {fileID: 11500000, guid: 56f326c0549e41ae939c61a7bde4e78a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TopDownPlayer
+  m_EditorClassIdentifier: Assembly-CSharp::ObserverTopDownPlayer
   moveEvent: {fileID: 11400000, guid: 166e554e27e62b2438b31875fa3a2d4c, type: 2}
   destroyEvent: {fileID: 11400000, guid: 8f007b77174be7740a75b8194112d68a, type: 2}
   moveSpeed: 5

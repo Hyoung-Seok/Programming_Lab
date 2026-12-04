@@ -3,12 +3,12 @@ using UnityEngine;
 public class Achievements : MonoBehaviour, IObserver
 {
     [SerializeField] private int goalCount = 10;
-    private TopDownPlayer _player;
+    private ObserverTopDownPlayer _player;
     private int _moveCount = 0;
 
     private void Start()
     {
-        _player = FindAnyObjectByType<TopDownPlayer>();
+        _player = FindAnyObjectByType<ObserverTopDownPlayer>();
 
         if (_player == null)
         {
