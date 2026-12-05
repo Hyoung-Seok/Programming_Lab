@@ -36,9 +36,6 @@ public class Unit : MonoBehaviour
     public void TakeDamage(float damage)
     {
         _curHp -= damage;
-        
-        if(_curHp <= 0)
-            gameObject.SetActive(false);
     }
 
     private void Awake()
@@ -49,7 +46,7 @@ public class Unit : MonoBehaviour
     private void OnEnable()
     {
         _actions.Unit.Enable();
-        _curHp = maxHp;    
+        _curHp = maxHp;
     }
 
     private void OnDisable()
@@ -81,6 +78,9 @@ public class Unit : MonoBehaviour
         
         OnMove(speedModifier);
         UpdateUI();
+        
+        if(_curHp <= 0)
+            OnDead();
     }
 
     private void OnMove(float speedModifier)
@@ -105,5 +105,16 @@ public class Unit : MonoBehaviour
         }
 
         stateUI.text = $"{state} 현재 버프 목록 : {curBuff} \n 남은 시간 : {remainingTime}";
+    }
+    
+    private void OnDead()
+    {
+        for (var i = _buffs.Count - 1; i >= 0; i--)
+        {
+            _buffs[i].OnRemove(this);
+            _buffs.RemoveAt(i);
+        }
+        
+        gameObject.SetActive(false);
     }
 }
