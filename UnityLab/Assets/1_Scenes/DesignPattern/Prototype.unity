@@ -260,7 +260,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Unit
   stateUI: {fileID: 749073935}
-  SpeedMultiplier: 1
   maxHp: 100
   moveSpeed: 5
 --- !u!4 &58568206
@@ -1001,9 +1000,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 642581304}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a8cf02b5faeab7145b96ffb47cd1e5df, type: 3}
+  m_Script: {fileID: 11500000, guid: 3eb940aef3bae2a46b131d61ad885cbe, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PoisonAoE
+  m_EditorClassIdentifier: Assembly-CSharp::BuffZone
+  buffType: 0
 --- !u!1 &663989852
 GameObject:
   m_ObjectHideFlags: 0
@@ -1716,7 +1716,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Unit
   stateUI: {fileID: 587869274}
-  SpeedMultiplier: 1
   maxHp: 100
   moveSpeed: 5
 --- !u!1 &906241372
@@ -1876,7 +1875,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Unit
   stateUI: {fileID: 1564021842}
-  SpeedMultiplier: 1
   maxHp: 100
   moveSpeed: 5
 --- !u!1 &915736481
@@ -2206,7 +2204,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Unit
   stateUI: {fileID: 1015559077}
-  SpeedMultiplier: 1
   maxHp: 100
   moveSpeed: 5
 --- !u!1 &1110492054
@@ -2331,9 +2328,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1110492054}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7ae591cabd9570145a3326c4f10a6def, type: 3}
+  m_Script: {fileID: 11500000, guid: 3eb940aef3bae2a46b131d61ad885cbe, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SlowAoE
+  m_EditorClassIdentifier: Assembly-CSharp::BuffZone
+  buffType: 1
 --- !u!1 &1131997841
 GameObject:
   m_ObjectHideFlags: 0
@@ -2743,7 +2741,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Unit
   stateUI: {fileID: 759227859}
-  SpeedMultiplier: 1
   maxHp: 100
   moveSpeed: 5
 --- !u!1 &1545933394
@@ -3367,7 +3364,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1987907560}
-  - component: {fileID: 1987907561}
   - component: {fileID: 1987907559}
   - component: {fileID: 1987907558}
   - component: {fileID: 1987907557}
@@ -3472,18 +3468,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1987907561
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1987907556}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a8cf02b5faeab7145b96ffb47cd1e5df, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PoisonAoE
 --- !u!1 &2023532884
 GameObject:
   m_ObjectHideFlags: 0
@@ -3673,7 +3657,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Unit
   stateUI: {fileID: 1687459689}
-  SpeedMultiplier: 1
   maxHp: 100
   moveSpeed: 5
 --- !u!1 &2131826627
