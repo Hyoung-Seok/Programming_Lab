@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class BuffZone : MonoBehaviour
 {
-    [SerializeField] private BuffType buffType;
+    [SerializeField] private BuffID buffType;
     
     private void OnTriggerEnter(Collider other)
     {

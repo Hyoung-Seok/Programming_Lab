@@ -11,7 +11,7 @@ public class BuffStation : MonoBehaviour
     [SerializeField] private float slowDuration;
 
     public static BuffStation Instance {get; private set;}
-    public bool TryGetBuff(BuffType buffType, out Buff buff) => _registry.TryGetBuff(buffType, out buff);
+    public bool TryGetBuff(BuffID buffType, out Buff buff) => _registry.TryGetBuff(buffType, out buff);
 
     private BuffRegistry _registry;
 
@@ -29,8 +29,8 @@ public class BuffStation : MonoBehaviour
         
         _registry = new BuffRegistry();
         
-        _registry.Register(new PoisonBuff("독", poisonDuration, dmgPerSecond));
-        _registry.Register(new SlowBuff("둔화", slowDuration, slowRatio));
+        _registry.Register(new PoisonBuff(BuffID.Poison, "독", poisonDuration, dmgPerSecond));
+        _registry.Register(new SlowBuff(BuffID.Slow, "둔화", slowDuration, slowRatio));
     }
 
     private void OnDestroy()
