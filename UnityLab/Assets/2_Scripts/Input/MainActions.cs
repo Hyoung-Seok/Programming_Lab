@@ -199,6 +199,78 @@ public partial class @MainActions: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": true
                 }
             ]
+        },
+        {
+            ""name"": ""Unit"",
+            ""id"": ""3300baef-7b89-4813-87fa-4a9895b06e85"",
+            ""actions"": [
+                {
+                    ""name"": ""Move"",
+                    ""type"": ""Value"",
+                    ""id"": ""e2a0698b-2f0a-466a-b5be-5bb71f85bf89"",
+                    ""expectedControlType"": ""Vector2"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": ""2D Vector"",
+                    ""id"": ""90bbae4b-421d-47fb-832f-db153ba43746"",
+                    ""path"": ""2DVector"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Move"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""up"",
+                    ""id"": ""a0cd5a94-d6ae-4106-9299-0207737e45b0"",
+                    ""path"": ""<Keyboard>/w"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""down"",
+                    ""id"": ""62eb5a18-2065-4ad6-9bf7-634e6f7c4686"",
+                    ""path"": ""<Keyboard>/s"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""left"",
+                    ""id"": ""d89ad046-8a05-4157-8922-9b5be1dc2fff"",
+                    ""path"": ""<Keyboard>/a"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""right"",
+                    ""id"": ""98ebb151-dd57-456f-9050-10edf6e7e422"",
+                    ""path"": ""<Keyboard>/d"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                }
+            ]
         }
     ],
     ""controlSchemes"": [
@@ -214,11 +286,15 @@ public partial class @MainActions: IInputActionCollection2, IDisposable
         m_TopDownPlayer_TopdownMove = m_TopDownPlayer.FindAction("TopdownMove", throwIfNotFound: true);
         m_TopDownPlayer_UndoCommand = m_TopDownPlayer.FindAction("UndoCommand", throwIfNotFound: true);
         m_TopDownPlayer_RedoCommand = m_TopDownPlayer.FindAction("RedoCommand", throwIfNotFound: true);
+        // Unit
+        m_Unit = asset.FindActionMap("Unit", throwIfNotFound: true);
+        m_Unit_Move = m_Unit.FindAction("Move", throwIfNotFound: true);
     }
 
     ~@MainActions()
     {
         UnityEngine.Debug.Assert(!m_TopDownPlayer.enabled, "This will cause a leak and performance issues, MainActions.TopDownPlayer.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_Unit.enabled, "This will cause a leak and performance issues, MainActions.Unit.Disable() has not been called.");
     }
 
     /// <summary>
@@ -408,6 +484,102 @@ public partial class @MainActions: IInputActionCollection2, IDisposable
     /// Provides a new <see cref="TopDownPlayerActions" /> instance referencing this action map.
     /// </summary>
     public TopDownPlayerActions @TopDownPlayer => new TopDownPlayerActions(this);
+
+    // Unit
+    private readonly InputActionMap m_Unit;
+    private List<IUnitActions> m_UnitActionsCallbackInterfaces = new List<IUnitActions>();
+    private readonly InputAction m_Unit_Move;
+    /// <summary>
+    /// Provides access to input actions defined in input action map "Unit".
+    /// </summary>
+    public struct UnitActions
+    {
+        private @MainActions m_Wrapper;
+
+        /// <summary>
+        /// Construct a new instance of the input action map wrapper class.
+        /// </summary>
+        public UnitActions(@MainActions wrapper) { m_Wrapper = wrapper; }
+        /// <summary>
+        /// Provides access to the underlying input action "Unit/Move".
+        /// </summary>
+        public InputAction @Move => m_Wrapper.m_Unit_Move;
+        /// <summary>
+        /// Provides access to the underlying input action map instance.
+        /// </summary>
+        public InputActionMap Get() { return m_Wrapper.m_Unit; }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
+        public void Enable() { Get().Enable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
+        public void Disable() { Get().Disable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
+        public bool enabled => Get().enabled;
+        /// <summary>
+        /// Implicitly converts an <see ref="UnitActions" /> to an <see ref="InputActionMap" /> instance.
+        /// </summary>
+        public static implicit operator InputActionMap(UnitActions set) { return set.Get(); }
+        /// <summary>
+        /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <param name="instance">Callback instance.</param>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
+        /// </remarks>
+        /// <seealso cref="UnitActions" />
+        public void AddCallbacks(IUnitActions instance)
+        {
+            if (instance == null || m_Wrapper.m_UnitActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_UnitActionsCallbackInterfaces.Add(instance);
+            @Move.started += instance.OnMove;
+            @Move.performed += instance.OnMove;
+            @Move.canceled += instance.OnMove;
+        }
+
+        /// <summary>
+        /// Removes <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <remarks>
+        /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
+        /// </remarks>
+        /// <seealso cref="UnitActions" />
+        private void UnregisterCallbacks(IUnitActions instance)
+        {
+            @Move.started -= instance.OnMove;
+            @Move.performed -= instance.OnMove;
+            @Move.canceled -= instance.OnMove;
+        }
+
+        /// <summary>
+        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="UnitActions.UnregisterCallbacks(IUnitActions)" />.
+        /// </summary>
+        /// <seealso cref="UnitActions.UnregisterCallbacks(IUnitActions)" />
+        public void RemoveCallbacks(IUnitActions instance)
+        {
+            if (m_Wrapper.m_UnitActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        /// <summary>
+        /// Replaces all existing callback instances and previously registered input action callbacks associated with them with callbacks provided via <param cref="instance" />.
+        /// </summary>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
+        /// </remarks>
+        /// <seealso cref="UnitActions.AddCallbacks(IUnitActions)" />
+        /// <seealso cref="UnitActions.RemoveCallbacks(IUnitActions)" />
+        /// <seealso cref="UnitActions.UnregisterCallbacks(IUnitActions)" />
+        public void SetCallbacks(IUnitActions instance)
+        {
+            foreach (var item in m_Wrapper.m_UnitActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_UnitActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    /// <summary>
+    /// Provides a new <see cref="UnitActions" /> instance referencing this action map.
+    /// </summary>
+    public UnitActions @Unit => new UnitActions(this);
     private int m_Keyboard_MouseSchemeIndex = -1;
     /// <summary>
     /// Provides access to the input control scheme.
@@ -449,5 +621,20 @@ public partial class @MainActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnRedoCommand(InputAction.CallbackContext context);
+    }
+    /// <summary>
+    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Unit" which allows adding and removing callbacks.
+    /// </summary>
+    /// <seealso cref="UnitActions.AddCallbacks(IUnitActions)" />
+    /// <seealso cref="UnitActions.RemoveCallbacks(IUnitActions)" />
+    public interface IUnitActions
+    {
+        /// <summary>
+        /// Method invoked when associated input action "Move" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnMove(InputAction.CallbackContext context);
     }
 }
