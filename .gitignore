@@ -147,6 +147,10 @@ artifacts/
 *.sln.iml
 *.DotSettings.user
 
+# RiderFlow 개인 에디터 데이터 (씬 섹션 맵 등)
+UnityLab/Assets/RiderFlow.UserData/
+UnityLab/Assets/RiderFlow.UserData.meta
+
 
 # ============================================================
 # VS Code
