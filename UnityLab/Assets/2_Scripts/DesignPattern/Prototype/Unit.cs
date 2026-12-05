@@ -21,6 +21,15 @@ public class Unit : MonoBehaviour
 
     public void AddBuff(Buff prototype)
     {
+        foreach (var b in _buffs)
+        {
+            if (b.Type == prototype.Type)
+            {
+                b.Refresh(prototype.Duration);
+                return;
+            }
+        }
+        
         var buff = prototype.Clone();
         buff.OnApply(this);
         _buffs.Add(buff);

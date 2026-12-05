@@ -4,7 +4,7 @@ public class SlowBuff : Buff
 {
     private readonly float _speedRatio;
     
-    public SlowBuff(string name, float duration, float speedRatio) : base(name, duration)
+    public SlowBuff(string name, float duration, float speedRatio) : base(name, duration, BuffType.Slow)
     {
         _speedRatio = speedRatio;
     }

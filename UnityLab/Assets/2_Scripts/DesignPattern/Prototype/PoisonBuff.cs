@@ -4,7 +4,7 @@ public class PoisonBuff : Buff
 {
     private readonly float _dmgPerSecond;
     
-    public PoisonBuff(string name, float duration, float dmg) : base(name, duration)
+    public PoisonBuff(string name, float duration, float dmg) : base(name, duration, BuffType.Poison)
     {
         _dmgPerSecond = dmg;
     }
