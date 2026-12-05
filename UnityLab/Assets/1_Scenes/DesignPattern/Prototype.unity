@@ -374,6 +374,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 2131826628}
   - {fileID: 642581305}
   - {fileID: 1110492055}
   m_Father: {fileID: 0}
@@ -3684,12 +3685,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2131826627}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 253921102}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2131826629
 MonoBehaviour:
@@ -3705,7 +3706,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BuffStation
   dmgPerSecond: 3
   poisonDuration: 5
-  slowRatio: 0.5
+  slowRatio: 0
   slowDuration: 3
 --- !u!1 &2136070210
 GameObject:
@@ -3750,4 +3751,3 @@ SceneRoots:
   - {fileID: 333464012}
   - {fileID: 95840664}
   - {fileID: 675470722}
-  - {fileID: 2131826628}
