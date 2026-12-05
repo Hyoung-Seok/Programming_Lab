@@ -1,4 +1,4 @@
-public enum BuffType
+public enum BuffID
 {
     Poison,
     Slow,

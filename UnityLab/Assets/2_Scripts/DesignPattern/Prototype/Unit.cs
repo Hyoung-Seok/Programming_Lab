@@ -21,9 +21,9 @@ public class Unit : MonoBehaviour
     {
         foreach (var b in _buffs)
         {
-            if (b.Type == prototype.Type)
+            if (b.BuffID == prototype.BuffID)
             {
-                b.Refresh(prototype.Duration);
+                b.Refresh();
                 return;
             }
         }
@@ -66,7 +66,7 @@ public class Unit : MonoBehaviour
         
         for (var i = _buffs.Count - 1; i >= 0; i--)
         {
-            if (!_buffs[i].Tick(this, dt))
+            if (!_buffs[i].TickAndCheckExpired(this, dt))
             {
                 speedModifier *= _buffs[i].SpeedModifier;
                 continue;

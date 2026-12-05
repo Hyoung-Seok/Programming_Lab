@@ -2,9 +2,10 @@ public class PoisonBuff : Buff
 {
     private readonly float _dmgPerSecond;
     
-    public PoisonBuff(string name, float duration, float dmg) : base(name, duration, BuffType.Poison)
+    public PoisonBuff(BuffID buffID, string name, float duration, float dmgPerSecond) : 
+        base(buffID, name, duration)
     {
-        _dmgPerSecond = dmg;
+        _dmgPerSecond = dmgPerSecond;
     }
 
     protected override void OnTick(Unit target, float dt)

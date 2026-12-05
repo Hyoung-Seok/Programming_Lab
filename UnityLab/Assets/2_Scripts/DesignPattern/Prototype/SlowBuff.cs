@@ -2,8 +2,9 @@ public class SlowBuff : Buff
 {
     public override float SpeedModifier { get; }
 
-    public SlowBuff(string name, float duration, float speedRatio) : base(name, duration, BuffType.Slow)
+    public SlowBuff(BuffID buffID, string name, float duration, float speedModifier) : 
+        base(buffID, name, duration)
     {
-        SpeedModifier = speedRatio;
+        SpeedModifier = speedModifier;
     }
 }
