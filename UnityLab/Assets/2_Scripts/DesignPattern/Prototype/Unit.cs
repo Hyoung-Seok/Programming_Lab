@@ -37,6 +37,9 @@ public class Unit : MonoBehaviour
     public void TakeDamage(float damage)
     {
         _curHp -= damage;
+        
+        if(_curHp <= 0)
+            gameObject.SetActive(false);
     }
 
     private void Awake()
