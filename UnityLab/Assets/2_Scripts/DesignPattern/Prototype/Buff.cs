@@ -1,5 +1,3 @@
-using UnityEngine;
-
 public abstract class Buff
 {
     public string BuffName { get; private set; }

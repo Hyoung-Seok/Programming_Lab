@@ -1,5 +1,3 @@
-using UnityEngine;
-
 public class PoisonBuff : Buff
 {
     private readonly float _dmgPerSecond;

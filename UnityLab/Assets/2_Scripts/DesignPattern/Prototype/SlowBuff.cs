@@ -1,5 +1,3 @@
-using UnityEngine;
-
 public class SlowBuff : Buff
 {
     public override float SpeedModifier { get; }
