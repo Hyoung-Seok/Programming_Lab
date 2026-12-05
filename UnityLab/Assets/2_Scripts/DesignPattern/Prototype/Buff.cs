@@ -1,3 +1,5 @@
+using UnityEngine;
+
 public abstract class Buff
 {
     public string BuffName { get; private set; }
@@ -31,8 +33,9 @@ public abstract class Buff
 
     public bool Tick(Unit target, float dt)
     {
-        Remaining -= dt;
-        OnTick(target, dt);
+        var time = Mathf.Min(Remaining, dt);
+        Remaining -= time;
+        OnTick(target, time);
         
         return Remaining <= 0f;
     }
