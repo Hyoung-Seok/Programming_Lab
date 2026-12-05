@@ -9,8 +9,8 @@ public class BuffRegistry
         _buffDict.Add(proto.BuffID, proto);
     }
 
-    public bool TryGetBuff(BuffID buffType, out Buff buff)
+    public bool TryGetBuff(BuffID buffID, out Buff buff)
     {
-        return _buffDict.TryGetValue(buffType, out buff);
+        return _buffDict.TryGetValue(buffID, out buff);
     }
 }

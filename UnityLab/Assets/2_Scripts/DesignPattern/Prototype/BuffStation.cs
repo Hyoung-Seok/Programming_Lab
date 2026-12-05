@@ -11,7 +11,7 @@ public class BuffStation : MonoBehaviour
     [SerializeField] private float slowDuration;
 
     public static BuffStation Instance {get; private set;}
-    public bool TryGetBuff(BuffID buffType, out Buff buff) => _registry.TryGetBuff(buffType, out buff);
+    public bool TryGetBuff(BuffID buffID, out Buff buff) => _registry.TryGetBuff(buffID, out buff);
 
     private BuffRegistry _registry;
 
