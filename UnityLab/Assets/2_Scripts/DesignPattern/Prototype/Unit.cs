@@ -96,7 +96,7 @@ public class Unit : MonoBehaviour
     {
         var curBuff = " ";
         var remainingTime = " ";
-        var state = $"체력 : {_curHp} / 최고속도 : {_curMoveSpeed} \n";
+        var state = $"체력 : {_curHp:F1} / 최고속도 : {_curMoveSpeed:F1} \n";
 
         foreach (var buff in _buffs)
         {
