@@ -32,4 +32,9 @@ public class BuffStation : MonoBehaviour
         _registry.Register(new PoisonBuff("독", poisonDuration, dmgPerSecond));
         _registry.Register(new SlowBuff("둔화", slowDuration, slowRatio));
     }
+
+    private void OnDestroy()
+    {
+        Instance = null;
+    }
 }
