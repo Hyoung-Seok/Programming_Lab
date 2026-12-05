@@ -9,7 +9,6 @@ public class Unit : MonoBehaviour
     [SerializeField] private TextMeshProUGUI stateUI;
     
     [Header("Config")]
-    [HideInInspector] public float SpeedMultiplier = 1;
     [SerializeField] private float maxHp = 100;
     [SerializeField] private float moveSpeed;
 
@@ -63,26 +62,30 @@ public class Unit : MonoBehaviour
 
     private void Update()
     {
-        OnMove();
-        
         var dt = Time.deltaTime;
+        var speedModifier = 1f;
+        
         for (var i = _buffs.Count - 1; i >= 0; i--)
         {
-            if(!_buffs[i].Tick(this, dt))
+            if (!_buffs[i].Tick(this, dt))
+            {
+                speedModifier *= _buffs[i].SpeedModifier;
                 continue;
+            }
             
             _buffs[i].OnRemove(this);
             _buffs.RemoveAt(i);
         }
         
+        OnMove(speedModifier);
         UpdateUI();
     }
 
-    private void OnMove()
+    private void OnMove(float speedModifier)
     {
         var input = _actions.Unit.Move.ReadValue<Vector2>();
         var dir = new Vector3(input.x, 0, input.y);
-        _curMoveSpeed = moveSpeed * SpeedMultiplier;
+        _curMoveSpeed = moveSpeed * speedModifier;
         
         transform.Translate(dir * (_curMoveSpeed * Time.deltaTime));
     }

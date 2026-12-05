@@ -6,6 +6,7 @@ public abstract class Buff
     public BuffType Type { get; private set; }
     public float Duration { get; private set; }
     public float Remaining { get; private set; }
+    public virtual float SpeedModifier => 1f;
 
     protected Buff(string name, float duration, BuffType type)
     {
