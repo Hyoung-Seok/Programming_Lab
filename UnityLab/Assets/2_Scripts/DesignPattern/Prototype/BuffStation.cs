@@ -23,6 +23,7 @@ public class BuffStation : MonoBehaviour
         else
         {
             Destroy(gameObject);
+            return;
         }
 
         PoisonBuff = new PoisonBuff("독", poisonDuration, dmgPerSecond);
