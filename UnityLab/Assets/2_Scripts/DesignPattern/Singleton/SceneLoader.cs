@@ -1,28 +1,13 @@
-using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class SceneLoader : MonoBehaviour
+public class SceneLoader : Singleton<SceneLoader>
 {
-    public static SceneLoader Instance { get; private set; }
-
     [SerializeField] private CanvasGroup fadePanel;
     [SerializeField] private float fadeTime = 0.5f;
 
     private bool _isLoading = false;
-    
-    private void Awake()
-    {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-
-        Instance = this;
-        DontDestroyOnLoad(gameObject);
-    }
 
     public void StartSceneLoad(string sceneName)
     {
