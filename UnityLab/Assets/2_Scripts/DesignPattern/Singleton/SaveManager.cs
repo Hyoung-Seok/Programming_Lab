@@ -1,13 +1,21 @@
 using UnityEngine;
 using System.IO;
 
-public class SaveManager
+public sealed class SaveManager
 {
-    private static string SavePath => Path.Combine(Application.persistentDataPath, "Save.json");
-
+    public static SaveManager Instance
+    {
+        get
+        {
+            return _instance ??= new SaveManager();
+        }
+    }
     public SaveData Data { get; private set; } = new SaveData();
-
-    public SaveManager()
+    
+    private static SaveManager _instance;
+    private static string SavePath => Path.Combine(Application.persistentDataPath, "Save.json");
+    
+    private SaveManager()
     {
         if(File.Exists(SavePath))
             Data = JsonUtility.FromJson<SaveData>(File.ReadAllText(SavePath));
